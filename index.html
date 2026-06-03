@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programme Fidélité</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f7f3ee;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      background: #1a1a1a;
+      padding: 48px 24px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: #c9a96e15;
+    }
+
+    .hero-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      color: #c9a96e;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-size: 32px;
+      font-weight: 300;
+      color: #f7f3ee;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: #c9a96e;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: #888;
+      font-weight: 300;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: #ffffff0f;
+      border: 0.5px solid #ffffff18;
+      border-radius: 20px;
+      padding: 7px 14px;
+      font-size: 12px;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip strong { color: #c9a96e; }
+
+    .form-section {
+      padding: 32px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .field label {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      color: #999;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      background: #fff;
+      border: 1px solid #e8e2d9;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: #1a1a1a;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus {
+      border-color: #c9a96e;
+      box-shadow: 0 0 0 3px #c9a96e18;
+    }
+
+    .field input.error {
+      border-color: #e24b4a;
+      box-shadow: 0 0 0 3px #e24b4a18;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-gold {
+      background: #c9a96e;
+      color: #1a1a1a;
+    }
+
+    .btn-dark {
+      background: #1a1a1a;
+      color: #f7f3ee;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: #e8e2d9;
+    }
+
+    .divider span {
+      font-size: 11px;
+      color: #bbb;
+      white-space: nowrap;
+    }
+
+    .error-msg {
+      background: #fcebeb;
+      border: 0.5px solid #f09595;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #a32d2d;
+      display: none;
+    }
+
+    .legal {
+      font-size: 10px;
+      color: #bbb;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* Écran succès */
+    .success-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 24px;
+      text-align: center;
+      max-width: 480px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .wallet-card {
+      width: 100%;
+      background: #1a1a1a;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wallet-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; right: -40px;
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      background: #c9a96e12;
+    }
+
+    .wallet-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 14px;
+      color: #c9a96e;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .wallet-badge {
+      position: absolute;
+      top: 22px; right: 22px;
+      background: #c9a96e18;
+      border: 0.5px solid #c9a96e44;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 9px;
+      color: #c9a96e;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .wallet-points-label {
+      font-size: 10px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+    }
+
+    .wallet-points {
+      font-family: 'Fraunces', serif;
+      font-size: 48px;
+      color: #c9a96e;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .wallet-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: #f7f3ee;
+    }
+
+    .success-title {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      font-weight: 300;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    .success-sub {
+      font-size: 13px;
+      color: #999;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .btn-apple {
+      background: #000;
+      color: #fff;
+      width: 100%;
+    }
+
+    .loading-dots::after {
+      content: '...';
+      animation: dots 1.2s steps(4, end) infinite;
+    }
+
+    @keyframes dots {
+      0%, 20% { content: '.'; }
+      40% { content: '..'; }
+      60% { content: '...'; }
+      80%, 100% { content: ''; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="formView">
+    <div class="hero">
+      <div class="hero-label">Programme fidélité</div>
+      <div class="hero-title" id="heroTitle">Bienvenue chez<br><em id="restoName">Le Restaurant</em></div>
+      <div class="hero-sub">Cumulez des points à chaque visite</div>
+      <div class="chips">
+        <div class="chip"><strong>+10 pts</strong> par visite</div>
+        <div class="chip"><strong>100 pts</strong> = récompense</div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="field">
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" placeholder="Jean" autocomplete="given-name" />
+      </div>
+
+      <div class="field">
+        <label for="telephone">Téléphone</label>
+        <input type="tel" id="telephone" placeholder="06 12 34 56 78" autocomplete="tel" />
+      </div>
+
+      <div id="errorMsg" class="error-msg"></div>
+
+      <button class="btn btn-gold" id="btnInscription" onclick="handleInscription()">
+        Rejoindre le programme →
+      </button>
+
+      <div class="divider"><span>déjà inscrit ?</span></div>
+
+      <button class="btn btn-dark" onclick="handleNFC()">
+        📱 Scanner le badge NFC
+      </button>
+
+      <p class="legal">
+        Vos données sont utilisées uniquement pour ce programme de fidélité.<br>
+        Aucune revente à des tiers.
+      </p>
+    </div>
+  </div>
+
+  <div id="successView" class="success-screen">
+    <div class="wallet-card">
+      <div class="wallet-logo" id="successLogo">Le Restaurant</div>
+      <div class="wallet-badge">Fidélité</div>
+      <div class="wallet-points-label">Points cumulés</div>
+      <div class="wallet-points" id="successPoints">10</div>
+      <div class="wallet-name" id="successNom">Jean</div>
+    </div>
+
+    <div class="success-title" id="successTitle">Bienvenue !</div>
+    <div class="success-sub" id="successMessage">Vos points ont été ajoutés.</div>
+
+    <button class="btn btn-apple">
+      🍎 Ajouter à Apple Wallet
+    </button>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search)
+    const restaurantId = params.get('r') || 'demo'
+    const restaurantNom = params.get('nom') || 'Le Restaurant'
+
+    document.getElementById('restoName').textContent = restaurantNom
+    document.getElementById('successLogo').textContent = restaurantNom
+
+    async function handleInscription() {
+      const prenom = document.getElementById('prenom').value.trim()
+      const telephone = document.getElementById('telephone').value.trim()
+      const btn = document.getElementById('btnInscription')
+      const erreur = document.getElementById('errorMsg')
+
+      erreur.style.display = 'none'
+      document.getElementById('prenom').classList.remove('error')
+      document.getElementById('telephone').classList.remove('error')
+
+      if (!prenom) {
+        document.getElementById('prenom').classList.add('error')
+        document.getElementById('prenom').focus()
+        return
+      }
+
+      if (!telephone || telephone.replace(/\D/g, '').length < 10) {
+        document.getElementById('telephone').classList.add('error')
+        erreur.textContent = 'Numéro de téléphone invalide'
+        erreur.style.display = 'block'
+        document.getElementById('telephone').focus()
+        return
+      }
+
+      btn.disabled = true
+      btn.innerHTML = '<span class="loading-dots">Enregistrement</span>'
+
+      try {
+        const response = await fetch('/api/inscription', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prenom, telephone, restaurant_id: restaurantId })
+        })
+
+        const data = await response.json()
+
+        if (!response.ok) throw new Error(data.error || 'Erreur serveur')
+
+        afficherSucces(data)
+
+      } catch (e) {
+        erreur.textContent = e.message || 'Une erreur est survenue. Réessayez.'
+        erreur.style.display = 'block'
+        btn.disabled = false
+        btn.innerHTML = 'Rejoindre le programme →'
+      }
+    }
+
+    function handleNFC() {
+      alert('Approchez votre téléphone du badge NFC pour créditer vos points.')
+    }
+
+    function afficherSucces(data) {
+      const client = data.client
+      document.getElementById('successNom').textContent = client.prenom
+      document.getElementById('successPoints').textContent = client.points
+      document.getElementById('successTitle').textContent = data.nouveau ? '🎉 Bienvenue !' : '👋 Bon retour !'
+      document.getElementById('successMessage').textContent = data.message
+
+      document.getElementById('formView').style.display = 'none'
+      document.getElementById('successView').style.display = 'flex'
+    }
+  </script>
+</body>
+</html>
